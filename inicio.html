@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RetroCar Show | ExpoFest Automotriz</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+    
+    <!-- 👁️ Esta línea hace que todo el menú navegue suavemente dentro del Maestro sin pausar la música -->
+    <base target="_self">
+
+    <style>
+        /* --- ESTILOS CSS --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: #0b0b0b;
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+
+        /* Contenedor principal con la foto del Mustang de fondo */
+        .hero-section {
+            position: relative;
+            width: 100%;
+            min-height: 100vh;
+            background: url('b_1.jpeg') center center / cover no-repeat;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        /* Capa semitransparente para dar contraste */
+        .overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.50);
+            z-index: 1;
+        }
+
+        /* Caja de contenido */
+        .content-container {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 25px;
+            max-width: 1100px;
+            width: 100%;
+        }
+
+        /* TÍTULO SUPERIOR: Logo 1ra ExpoAutomotriz */
+        .logo-title {
+            max-width: 90%;
+            width: 650px;
+            height: auto;
+            filter: drop-shadow(0px 8px 20px rgba(0, 0, 0, 0.8));
+        }
+
+        /* CONTENEDOR TRIPLE PARA LOS LOGOS (Alineación perfecta en paralelo) */
+        .logos-row {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 25px;
+            width: 100%;
+            max-width: 1050px;
+            flex-wrap: wrap;
+        }
+
+        /* LOGO IZQUIERDO Y DERECHO */
+        .logo-side {
+            max-width: 20%;
+            width: 180px;
+            height: auto;
+            filter: drop-shadow(0px 8px 20px rgba(0, 0, 0, 0.8));
+        }
+
+        /* LOGO CENTRAL: RetroCar Show Vigía */
+        .logo-subtitle {
+            max-width: 50%;
+            width: 480px;
+            height: auto;
+            filter: drop-shadow(0px 8px 20px rgba(0, 0, 0, 0.8));
+        }
+
+        /* Barra de menú horizontal */
+        .navbar {
+            width: 100%;
+            max-width: 700px;
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(5px);
+            -webkit-backdrop-filter: blur(5px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 12px 20px;
+            border-radius: 8px;
+            margin: 15px 0;
+        }
+
+        .navbar ul {
+            display: flex;
+            justify-content: space-around;
+            list-style: none;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .navbar a {
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: color 0.3s;
+        }
+
+        .navbar a:hover {
+            color: #f39c12;
+        }
+
+        /* Texto descriptivo "Sobre el evento" */
+        .about-text {
+            background: rgba(255, 255, 255, 0.95);
+            color: #1a1a1a;
+            padding: 35px 40px;
+            border-radius: 12px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.6);
+            max-width: 750px;
+            margin-top: 20px;
+        }
+
+        .about-text h2 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 15px;
+            color: #000000;
+        }
+
+        .about-text p {
+            font-size: 1rem;
+            line-height: 1.6;
+            color: #333333;
+            margin-bottom: 25px;
+        }
+
+        /* Botón de acción principal */
+        .btn-tickets {
+            display: inline-block;
+            padding: 14px 40px;
+            background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            border-radius: 6px;
+            box-shadow: 0 4px 15px rgba(192, 57, 43, 0.4);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .btn-tickets:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(192, 57, 43, 0.6);
+        }
+
+        /* Adaptabilidad para pantallas de teléfonos móviles */
+        @media (max-width: 768px) {
+            .hero-section { padding: 20px 10px; }
+            .logos-row { flex-direction: column; gap: 25px; }
+            .logo-side { width: 50%; max-width: 100%; }
+            .logo-subtitle { width: 90%; max-width: 100%; order: -1; }
+            .about-text { padding: 25px 20px; }
+            .about-text h2 { font-size: 1.4rem; }
+            .about-text p { font-size: 0.95rem; }
+            .navbar ul { flex-direction: column; align-items: center; gap: 12px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="hero-section">
+        <div class="overlay"></div>
+        
+        <div class="content-container">
+            
+            <img src="primera expo fest.png" alt="1ra ExpoAutomotriz Mérida Venezuela" class="logo-title">
+
+            <div class="logos-row">
+                <img src="entre pistones.png" alt="Logo Entre Pistones" class="logo-side">
+                <img src="retrocar 1-1.png" alt="RetroCar Show Vigía" class="logo-subtitle">
+                <img src="barbudo.png" alt="Logo Barbudo" class="logo-side">
+            </div>
+
+            <nav class="navbar">
+                <ul>
+                    <!-- 🔗 Cambiados para que naveguen correctamente dentro de la estructura general -->
+                    <li><a href="inicio.html">Inicio</a></li>
+                    <li><a href="cronograma.html">Cronograma</a></li>
+                    <li><a href="expositores.html">Expositores</a></li>
+                    <li><a href="registro.html">Registro</a></li>
+                    <li><a href="contacto.html">Contacto</a></li>
+                </ul>
+            </nav>
+
+            <section class="about-text">
+                <h2>Sobre el Evento</h2>
+                <p>Una celebración única de la pasión automotriz, desde los clásicos eternos hasta las máquinas modernas más potentes. Únete a nosotros en Mérida para una experiencia inolvidable.<br><strong>¡El show del año!</strong></p>
+                <a href="registro.html" class="btn-tickets">¡Registra tu vehiculo!</a>
+            </section>
+
+        </div>
+    </header>
+
+    <!-- ✨ Nota: Los reproductores y botones locales han sido removidos con éxito. -->
+    <!-- Todo el control musical ahora depende de manera impecable del archivo index.html Maestro. -->
+
+</body>
+</html>
